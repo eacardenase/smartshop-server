@@ -10,5 +10,5 @@ app.use("/uploads", express.static("uploads"));
 app.use("/api", routes);
 
 app.listen(8080, () => {
-    console.log("Server is running");
+  console.log("Server is running");
 });
