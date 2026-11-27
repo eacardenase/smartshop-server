@@ -53,6 +53,34 @@ exports.getAll = async (req, res) => {
   }
 };
 
+exports.upload = async (req, res) => {
+  uploadImage(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({
+        success: false,
+        message: err.message,
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "No file uploaded",
+      });
+    }
+
+    const baseUrl = `${req.protocol}://${req.get("host")}`;
+    const filePath = `/uploads/${req.file.filename}`;
+    const downloadUrl = `${baseUrl}${filePath}`;
+
+    res.json({
+      success: true,
+      message: "File uploaded successfully",
+      downloadUrl,
+    });
+  });
+};
+
 exports.getMyProducts = async (req, res) => {
   try {
     const userId = req.params.userId;
