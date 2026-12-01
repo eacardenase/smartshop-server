@@ -140,3 +140,50 @@ exports.create = async (req, res) => {
     });
   }
 };
+
+exports.delete = async (req, res) => {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    const msg = errors
+      .array()
+      .map((err) => {
+        err.msg;
+      })
+      .join(", ");
+
+    return res.status(422).json({
+      success: false,
+      message: msg,
+    });
+  }
+
+  const productId = req.params.productId;
+
+  try {
+    const product = await models.Product.findByPk(productId);
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found.",
+      });
+    }
+
+    const result = await models.Product.destroy({
+      where: {
+        id: productId,
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: `Product with ID ${productId} deleted successfully.`,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
+};

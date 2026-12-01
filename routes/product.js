@@ -1,7 +1,7 @@
 const express = require("express");
 
 const productController = require("../controllers/productController");
-const {body} = require("express-validator");
+const {body, param} = require("express-validator");
 
 const router = express.Router();
 
@@ -13,12 +13,24 @@ const productValidator = [
     .isFloat({min: 0.01})
     .withMessage("price must be a positive decimal number"),
   body("photo_url").notEmpty().withMessage("photo_url cannot be empty"),
-  body("user_id").notEmpty().isInt().withMessage("user_id cannot be empty"),
+  body("user_id")
+    .notEmpty()
+    .isInt({allow_leading_zeroes: false})
+    .withMessage("user_id cannot be empty"),
+];
+
+const deleteProductValidator = [
+  param("productId")
+    .notEmpty()
+    .withMessage("productId cannot be empty")
+    .isInt()
+    .withMessage("productId must be a positive number"),
 ];
 
 router.get("/", productController.getAll);
 router.post("/", productValidator, productController.create);
 router.get("/user/:userId", productController.getMyProducts);
 router.post("/upload", productController.upload);
+router.delete("/:productId", deleteProductValidator, productController.delete);
 
 module.exports = router;
