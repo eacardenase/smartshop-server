@@ -4,6 +4,7 @@ const {validationResult} = require("express-validator");
 const multer = require("multer");
 
 const models = require("../models");
+const {getFileNameFromUrl, deleteFile} = require("../utils/fileUtils");
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -170,11 +171,15 @@ exports.delete = async (req, res) => {
       });
     }
 
-    const result = await models.Product.destroy({
+    await models.Product.destroy({
       where: {
         id: productId,
       },
     });
+
+    const fileName = getFileNameFromUrl(product.photo_url);
+
+    await deleteFile(fileName);
 
     return res.status(200).json({
       success: true,
