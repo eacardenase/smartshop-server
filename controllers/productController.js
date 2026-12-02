@@ -44,6 +44,7 @@ exports.getAll = async (req, res) => {
 
     res.json({
       success: true,
+      message: "Success",
       products,
     });
   } catch (error) {
@@ -94,6 +95,7 @@ exports.getMyProducts = async (req, res) => {
 
     res.json({
       success: true,
+      message: "Success",
       products,
     });
   } catch (error) {
@@ -132,6 +134,7 @@ exports.create = async (req, res) => {
 
     res.status(201).json({
       success: true,
+      message: "Success",
       product: newProduct,
     });
   } catch (error) {
