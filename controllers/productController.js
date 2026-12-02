@@ -110,7 +110,7 @@ exports.create = async (req, res) => {
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
-    let msg = errors
+    const msg = errors
       .array()
       .map((err) => err.msg)
       .join(", ");
@@ -145,15 +145,66 @@ exports.create = async (req, res) => {
   }
 };
 
+exports.update = async (req, res) => {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    const msg = errors
+      .array()
+      .map((err) => err.msg)
+      .join(", ");
+
+    return res.status(422).json({
+      success: false,
+      message: msg,
+    });
+  }
+
+  const {productId} = req.params;
+  const {name, description, price, photo_url, user_id} = req.body;
+
+  try {
+    const product = await models.Product.findOne({
+      where: {
+        id: productId,
+        user_id,
+      },
+    });
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found.",
+      });
+    }
+
+    await product.update({
+      name,
+      description,
+      price,
+      photo_url,
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Product updated successfully",
+      product,
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
+};
+
 exports.delete = async (req, res) => {
   const errors = validationResult(req);
 
   if (!errors.isEmpty()) {
     const msg = errors
       .array()
-      .map((err) => {
-        err.msg;
-      })
+      .map((err) => err.msg)
       .join(", ");
 
     return res.status(422).json({

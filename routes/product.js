@@ -27,10 +27,13 @@ const deleteProductValidator = [
     .withMessage("productId must be a positive number"),
 ];
 
+const updateProductValidator = [...deleteProductValidator, ...productValidator];
+
 router.get("/", productController.getAll);
 router.post("/", productValidator, productController.create);
 router.get("/user/:userId", productController.getMyProducts);
 router.post("/upload", productController.upload);
+router.put("/:productId", updateProductValidator, productController.update);
 router.delete("/:productId", deleteProductValidator, productController.delete);
 
 module.exports = router;
