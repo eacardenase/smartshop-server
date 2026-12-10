@@ -87,6 +87,13 @@ exports.getMyProducts = async (req, res) => {
   try {
     const userId = req.params.userId;
 
+    if (req.user.id != userId) {
+      return res.status(403).json({
+        success: false,
+        message: "You shall not pass",
+      });
+    }
+
     const products = await models.Product.findAll({
       where: {
         user_id: userId,

@@ -1,7 +1,9 @@
 const express = require("express");
 
-const productController = require("../controllers/productController");
 const {body, param} = require("express-validator");
+
+const productController = require("../controllers/productController");
+const {authenticate} = require("../middlewares/authMiddleware");
 
 const router = express.Router();
 
@@ -31,7 +33,7 @@ const updateProductValidator = [...deleteProductValidator, ...productValidator];
 
 router.get("/", productController.getAll);
 router.post("/", productValidator, productController.create);
-router.get("/user/:userId", productController.getMyProducts);
+router.get("/user/:userId", authenticate, productController.getMyProducts);
 router.post("/upload", productController.upload);
 router.put("/:productId", updateProductValidator, productController.update);
 router.delete("/:productId", deleteProductValidator, productController.delete);
