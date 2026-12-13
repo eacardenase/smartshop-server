@@ -4,10 +4,10 @@ const models = require("../models");
 
 exports.load = async (req, res) => {
   try {
-    // const {userId} = req;
+    const {userId} = req;
 
     const cart = await models.Cart.findOne({
-      where: {user_id: 14, is_active: true},
+      where: {user_id: userId, is_active: true},
       attributes: ["id", "user_id", "is_active"],
       include: [
         {
@@ -18,7 +18,14 @@ exports.load = async (req, res) => {
             {
               model: models.Product,
               as: "product",
-              attributes: ["id", "name", "description", "price", "photo_url"],
+              attributes: [
+                "id",
+                "name",
+                "description",
+                "price",
+                "photo_url",
+                "user_id",
+              ],
             },
           ],
         },
