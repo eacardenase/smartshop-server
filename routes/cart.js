@@ -1,9 +1,21 @@
 const express = require("express");
+const {body} = require("express-validator");
 
 const cartController = require("../controllers/cartController");
 
 const router = express.Router();
 
-router.post("/items", cartController.create);
+const cartValidator = [
+  body("productId")
+    .notEmpty()
+    .isInt({allow_leading_zeroes: false})
+    .withMessage("productId cannot be empty"),
+  body("quantity")
+    .notEmpty()
+    .isInt({min: 1})
+    .withMessage("quantity cannot be empty"),
+];
+
+router.post("/items", cartValidator, cartController.create);
 
 module.exports = router;

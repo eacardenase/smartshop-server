@@ -32,7 +32,7 @@ exports.authenticate = async (req, res, next) => {
       });
     }
 
-    req.user = user;
+    req.userId = userId;
 
     next();
   } catch (error) {
