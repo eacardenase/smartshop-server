@@ -17,8 +17,9 @@ const cartValidator = [
     .withMessage("quantity cannot be empty"),
 ];
 
-router.use(authenticate);
+// router.use(authenticate);
 
+router.get("/", cartValidator, cartController.load);
 router.post("/items", cartValidator, cartController.create);
 
 module.exports = router;

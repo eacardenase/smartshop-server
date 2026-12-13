@@ -2,6 +2,44 @@ const {validationResult} = require("express-validator");
 
 const models = require("../models");
 
+exports.load = async (req, res) => {
+  try {
+    // const {userId} = req;
+
+    const cart = await models.Cart.findOne({
+      where: {user_id: 14, is_active: true},
+      attributes: ["id", "user_id", "is_active"],
+      include: [
+        {
+          model: models.CartItem,
+          as: "cart_items",
+          attributes: ["id", "quantity"],
+          include: [
+            {
+              model: models.Product,
+              as: "product",
+              attributes: ["id", "name", "description", "price", "photo_url"],
+            },
+          ],
+        },
+      ],
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Success",
+      cart,
+    });
+  } catch (err) {
+    console.log(err);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
+};
+
 exports.create = async (req, res) => {
   const errors = validationResult(req);
 
