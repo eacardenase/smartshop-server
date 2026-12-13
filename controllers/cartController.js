@@ -18,9 +18,6 @@ exports.create = async (req, res) => {
   }
 
   const {productId, quantity} = req.body;
-
-  req.userId = 14;
-
   const {userId} = req;
 
   try {
@@ -58,6 +55,8 @@ exports.create = async (req, res) => {
       cartItem,
     });
   } catch (err) {
+    console.log(err);
+
     res.status(500).json({
       success: false,
       message: "Internal server error.",

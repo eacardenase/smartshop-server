@@ -2,6 +2,7 @@ const express = require("express");
 const {body} = require("express-validator");
 
 const cartController = require("../controllers/cartController");
+const {authenticate} = require("../middlewares/authMiddleware");
 
 const router = express.Router();
 
@@ -15,6 +16,8 @@ const cartValidator = [
     .isInt({min: 1})
     .withMessage("quantity cannot be empty"),
 ];
+
+router.use(authenticate);
 
 router.post("/items", cartValidator, cartController.create);
 
