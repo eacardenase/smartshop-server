@@ -44,15 +44,36 @@ exports.create = async (req, res) => {
     });
 
     if (!created) {
-      cartItem.quantity += quantity;
+      cartItem.quantity = quantity;
 
       await cartItem.save();
     }
 
+    const cartItemWithProduct = await models.CartItem.findOne({
+      where: {
+        id: cartItem.id,
+      },
+      attributes: ["id", "cart_id", "product_id", "quantity"],
+      include: [
+        {
+          model: models.Product,
+          as: "product",
+          attributes: [
+            "id",
+            "name",
+            "description",
+            "price",
+            "photo_url",
+            "user_id",
+          ],
+        },
+      ],
+    });
+
     res.status(201).json({
       success: true,
       message: "Item added to the cart",
-      cartItem,
+      cartItem: cartItemWithProduct,
     });
   } catch (err) {
     console.log(err);
