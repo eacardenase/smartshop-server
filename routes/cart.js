@@ -1,5 +1,5 @@
 const express = require("express");
-const {body} = require("express-validator");
+const {body, param} = require("express-validator");
 
 const cartController = require("../controllers/cartController");
 const {authenticate} = require("../middlewares/authMiddleware");
@@ -14,9 +14,20 @@ const cartValidator = [
   body("quantity").notEmpty().isInt().withMessage("quantity cannot be empty"),
 ];
 
+const deleteCartItemValidator = [
+  param("cartItemId")
+    .isInt()
+    .withMessage("cartItemId must be a positive number"),
+];
+
 router.use(authenticate);
 
-router.get("/", cartValidator, cartController.load);
+router.get("/", cartController.load);
 router.post("/items", cartValidator, cartController.create);
+router.delete(
+  "/items/:cartItemId",
+  deleteCartItemValidator,
+  cartController.delete,
+);
 
 module.exports = router;

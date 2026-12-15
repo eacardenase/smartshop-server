@@ -129,3 +129,48 @@ exports.create = async (req, res) => {
     });
   }
 };
+
+exports.delete = async (req, res) => {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    const msg = errors
+      .array()
+      .map((err) => err.msg)
+      .join(", ");
+
+    return res.status(422).json({
+      success: false,
+      message: msg,
+    });
+  }
+
+  const {cartItemId} = req.params;
+
+  try {
+    const deletedItem = await models.CartItem.destroy({
+      where: {
+        id: cartItemId,
+      },
+    });
+
+    if (!deletedItem) {
+      return res.status(404).json({
+        success: false,
+        message: "Cart item not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Success",
+    });
+  } catch (err) {
+    console.log(err);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
+};
