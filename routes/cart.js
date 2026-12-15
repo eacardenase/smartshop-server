@@ -11,10 +11,7 @@ const cartValidator = [
     .notEmpty()
     .isInt({allow_leading_zeroes: false})
     .withMessage("productId cannot be empty"),
-  body("quantity")
-    .notEmpty()
-    .isInt({min: 1})
-    .withMessage("quantity cannot be empty"),
+  body("quantity").notEmpty().isInt().withMessage("quantity cannot be empty"),
 ];
 
 router.use(authenticate);

@@ -89,7 +89,7 @@ exports.create = async (req, res) => {
     });
 
     if (!created) {
-      cartItem.quantity = quantity;
+      cartItem.quantity += quantity;
 
       await cartItem.save();
     }
