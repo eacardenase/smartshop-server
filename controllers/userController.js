@@ -3,10 +3,42 @@ const {validationResult} = require("express-validator");
 const models = require("../models");
 
 exports.read = async (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Everything will be okay",
-  });
+  const {userId} = req;
+
+  try {
+    const userProfile = await models.User.findByPk(userId, {
+      attributes: [
+        "id",
+        "first_name",
+        "last_name",
+        "street",
+        "city",
+        "state",
+        "country",
+        "zip_code",
+      ],
+    });
+
+    if (!userProfile) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Everything will be okay",
+      userProfile,
+    });
+  } catch (err) {
+    console.log(err);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
 };
 
 exports.update = async (req, res) => {

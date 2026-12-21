@@ -14,6 +14,7 @@ const userProfileValidator = [
   body("state", "state cannot be empty").not().isEmpty(),
   body("country", "country cannot be empty").not().isEmpty(),
   body("zip_code", "zip_code cannot be empty").not().isEmpty(),
+  // .matches("^[0-9]{5}(-[0-9]{4})?$"),
 ];
 
 router.use(authenticate);
