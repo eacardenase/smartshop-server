@@ -6,7 +6,7 @@ exports.load = async (req, res) => {
   try {
     const {userId} = req;
 
-    const cart = await models.Cart.findOne({
+    let cart = await models.Cart.findOne({
       where: {user_id: userId, is_active: true},
       attributes: ["id", "user_id", "is_active"],
       include: [
@@ -31,6 +31,13 @@ exports.load = async (req, res) => {
         },
       ],
     });
+
+    if (!cart) {
+      cart = await models.Cart.create({
+        user_id: userId,
+        is_active: true,
+      });
+    }
 
     res.status(200).json({
       success: true,
